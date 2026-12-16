@@ -24,6 +24,9 @@ import { RatingsRow, ProvidersBlock } from "@/components/RatingsAndProviders";
 import { SpoilerText } from "@/components/SpoilerText";
 import { synopses } from "@/data/synopses";
 import { comicReferences } from "@/data/comic-references";
+import { promoMaterial } from "@/data/promo-material";
+import { PromoMaterialSection } from "@/components/PromoMaterialSection";
+import { NOW_IN_THEATERS } from "@/lib/release-status";
 
 const typeLabels: Record<TimelineEntry["type"], { es: string; en: string }> = {
   movie: { es: "Película", en: "Movie" },
@@ -75,7 +78,10 @@ export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
   const genres = getGenres(entry.id, language);
   const director = getDirector(entry.id);
   const cast = getCast(entry.id);
-  const trailerKey = getTrailerKey(entry.id);
+  const promoVideos = promoMaterial[entry.id] ?? [];
+  // Si la entrada tiene material promocional curado, el tráiler de TMDB no se
+  // muestra suelto: ya está dentro de esa sección, oculta por defecto.
+  const trailerKey = promoVideos.length > 0 ? null : getTrailerKey(entry.id);
   const ratings = getRatings(entry.id);
   const providers = getProviders(entry.id);
 
@@ -133,6 +139,12 @@ export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
                 <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${colors.badgeBg} ${colors.badgeText}`}>
                   {language === "es" ? typeLabels[entry.type].es : typeLabels[entry.type].en}
                 </span>
+                {NOW_IN_THEATERS.has(entry.id) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                {language === "es" ? "En cines" : "In theaters"}
+              </span>
+          )}
               </div>
               <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 {dateLabel}
@@ -267,6 +279,8 @@ export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
               )}
             </section>
           )}
+
+          {promoVideos.length > 0 && <PromoMaterialSection videos={promoVideos} />}
 
           {trivia && trivia.length > 0 && (
             <section>

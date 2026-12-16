@@ -2877,6 +2877,9 @@ export const timeline: TimelineEntry[] = [
     tmdbMediaType: "tv",
     tmdbYear: 2026,
     hasFutureSpoilers: true,
+    // No estaba en la colección original de Disney+ (salió después), pero su
+    // final conecta directo con Doomsday; se suma a la lista a pedido del usuario.
+    inDoomsdayCountdown: true,
     universeEn: "Earth-616, the main MCU timeline.",
     universeEs: "Earth-616, la línea temporal principal del UCM.",
     triviaEn: [
@@ -2906,9 +2909,9 @@ export const timeline: TimelineEntry[] = [
     dateLabelEn: "2028+ (TBC)",
     dateLabelEs: "2028+ (por confirmar)",
     justificationEn:
-      "In theaters December 18, 2026. Heroes from multiple universes, including the Avengers, the Fantastic Four, the Thunderbolts and actors from 20th Century Fox's X-Men films, collide against Doctor Doom, played by Robert Downey Jr. Its exact in-universe date is not officially confirmed, but it follows directly from VisionQuest's second mid-credits scene (set around 2028), where Doom awakens Wanda, and from the new scenes added to Avengers Endgame: Encore (2026), where Doom \"collects\" Bruce Banner and the TVA detects that the multiverse is collapsing through incursions.",
+      "Released in theaters on December 16, 2026 in many international markets and on December 18 in the United States. Heroes from multiple universes, including the Avengers, the Fantastic Four, the Thunderbolts and actors from 20th Century Fox's X-Men films, collide against Doctor Doom, played by Robert Downey Jr. Its exact in-universe date is not officially confirmed, but it follows directly from VisionQuest's second mid-credits scene (set around 2028), where Doom awakens Wanda, and from the new scenes added to Avengers Endgame: Encore (2026), where Doom \"collects\" Bruce Banner and the TVA detects that the multiverse is collapsing through incursions.",
     justificationEs:
-      "En cines el 18 de diciembre de 2026. Héroes de múltiples universos, incluyendo a los Avengers, los Fantastic Four, los Thunderbolts y actores de las películas de X-Men de 20th Century Fox, chocan contra el Doctor Doom, interpretado por Robert Downey Jr. Su fecha exacta dentro del universo no está confirmada oficialmente, pero continúa directamente la segunda escena a mitad de créditos de VisionQuest (alrededor de 2028), donde Doom despierta a Wanda, y las escenas nuevas agregadas a Avengers Endgame: Encore (2026), donde Doom \"recolecta\" a Bruce Banner y la TVA detecta que el multiverso está colapsando por incursiones.",
+      "Se estrenó en cines el 16 de diciembre de 2026 en muchos mercados internacionales y el 18 en Estados Unidos. Héroes de múltiples universos, incluyendo a los Avengers, los Fantastic Four, los Thunderbolts y actores de las películas de X-Men de 20th Century Fox, chocan contra el Doctor Doom, interpretado por Robert Downey Jr. Su fecha exacta dentro del universo no está confirmada oficialmente, pero continúa directamente la segunda escena a mitad de créditos de VisionQuest (alrededor de 2028), donde Doom despierta a Wanda, y las escenas nuevas agregadas a Avengers Endgame: Encore (2026), donde Doom \"recolecta\" a Bruce Banner y la TVA detecta que el multiverso está colapsando por incursiones.",
     tmdbSearchTitle: "Avengers: Doomsday",
     tmdbMediaType: "movie",
     tmdbYear: 2026,

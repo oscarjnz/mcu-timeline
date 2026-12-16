@@ -2,29 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
+import { DOOMSDAY_RELEASE, SECRET_WARS_RELEASE, SECRET_WARS_LABEL } from "@/lib/release-status";
 
-// Estreno en cines de Avengers: Doomsday: 18 de diciembre de 2026. Se cuenta
-// hasta la medianoche local de ese dia (cada visitante ve su propia cuenta,
-// igual que el reloj de los teasers oficiales, que marca el dia de estreno).
-const RELEASE = new Date(2026, 11, 18, 0, 0, 0);
+// Antes del estreno de Avengers: Doomsday el reloj contaba hacia esa película
+// (igual que el reloj de sus teasers). Desde el estreno (16 de diciembre de
+// 2026, ver release-status.ts) muestra "Ya en cines" y el mismo reloj pasa a
+// contar hacia Avengers: Secret Wars. Cada visitante ve su propia medianoche.
 
 interface Remaining {
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
+  /** true cuando Doomsday ya se estrenó y el reloj cuenta hacia Secret Wars. */
+  doomsdayOut: boolean;
+  /** true cuando también llegó Secret Wars. */
   done: boolean;
 }
 
 function getRemaining(now: number): Remaining {
-  const diff = Math.max(0, RELEASE.getTime() - now);
+  const doomsdayOut = now >= DOOMSDAY_RELEASE.getTime();
+  const target = doomsdayOut ? SECRET_WARS_RELEASE : DOOMSDAY_RELEASE;
+  const diff = Math.max(0, target.getTime() - now);
   const totalSeconds = Math.floor(diff / 1000);
   return {
     days: Math.floor(totalSeconds / 86400),
     hours: Math.floor((totalSeconds % 86400) / 3600),
     minutes: Math.floor((totalSeconds % 3600) / 60),
     seconds: totalSeconds % 60,
-    done: diff === 0,
+    doomsdayOut,
+    done: doomsdayOut && diff === 0,
   };
 }
 
@@ -64,14 +71,24 @@ export function DoomsdayTimer({ onOpen, variant }: DoomsdayTimerProps) {
     { value: remaining?.seconds, es: "seg", en: "sec" },
   ];
 
-  const label =
-    remaining?.done
-      ? language === "es"
-        ? "Ya en cines"
-        : "Now in theaters"
-      : language === "es"
-        ? "Estreno en cines · 18 dic 2026"
-        : "In theaters · Dec 18, 2026";
+  // Antes de montar (SSR) se asume que ya se estrenó: es el caso desde el
+  // 16-dic-2026 y evita mostrar "Estreno en cines" un instante.
+  const out = remaining ? remaining.doomsdayOut : true;
+  const label = out
+    ? language === "es"
+      ? "Ya en cines"
+      : "Now in theaters"
+    : language === "es"
+      ? "Estreno en cines · 16 dic 2026"
+      : "In theaters · Dec 16, 2026";
+
+  const footer = remaining?.done
+    ? language === "es"
+      ? "Avengers: Secret Wars ya está en cines"
+      : "Avengers: Secret Wars is now in theaters"
+    : language === "es"
+      ? `Para Avengers: Secret Wars · ${SECRET_WARS_LABEL.es}`
+      : `Until Avengers: Secret Wars · ${SECRET_WARS_LABEL.en}`;
 
   const wrapper =
     variant === "floating"
@@ -101,8 +118,12 @@ export function DoomsdayTimer({ onOpen, variant }: DoomsdayTimerProps) {
           <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-emerald-400 uppercase">
             Avengers: Doomsday
           </span>
-          <span className="flex items-center gap-1 text-[10px] text-zinc-400">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
+          <span
+            className={`flex items-center gap-1 text-[10px] ${out ? "font-semibold text-emerald-300" : "text-zinc-400"}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 animate-pulse rounded-full ${out ? "bg-emerald-400" : "bg-red-500"}`}
+            />
             {label}
           </span>
         </div>
@@ -132,6 +153,10 @@ export function DoomsdayTimer({ onOpen, variant }: DoomsdayTimerProps) {
             </div>
           ))}
         </div>
+
+        {out && (
+          <p className="relative mt-1 text-[10px] tracking-wide text-zinc-400">{footer}</p>
+        )}
       </button>
     </div>
   );

@@ -43,8 +43,8 @@ export const viewOptions: { mode: ViewMode; es: string; en: string; hintEs: stri
     mode: "doomsday",
     es: "Countdown to Doomsday",
     en: "Countdown to Doomsday",
-    hintEs: "La lista esencial antes del estreno",
-    hintEn: "The essential pre-release watchlist",
+    hintEs: "La lista esencial para llegar a Doomsday",
+    hintEn: "The essential road to Doomsday",
   },
 ];
 

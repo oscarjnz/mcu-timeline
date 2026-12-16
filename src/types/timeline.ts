@@ -27,8 +27,43 @@ export interface TimelineEntry {
   triviaEn?: string[];
   triviaEs?: string[];
   hasFutureSpoilers?: boolean;
-  /** Part of Disney+'s official "Countdown to Avengers: Doomsday" essential watchlist. */
+  /**
+   * Part of the "Countdown to Avengers: Doomsday" watchlist: Disney+'s official
+   * collection plus VisionQuest, added because its finale leads into the film.
+   */
   inDoomsdayCountdown?: boolean;
+}
+
+/** Tipo de pieza de la campaña promocional de una entrega. */
+export type PromoKind =
+  | "teaser"
+  | "trailer"
+  | "special-look"
+  | "tv-spot"
+  | "clip"
+  | "featurette"
+  | "event"
+  | "promo";
+
+/**
+ * Video oficial de la campaña de una entrega (tráiler, teaser, spot, etc.).
+ * No es parte de la obra: el modal lo muestra oculto por defecto.
+ */
+export interface PromoVideo {
+  kind: PromoKind;
+  /** Título oficial tal cual se publicó (en inglés, sin traducir). */
+  title: string;
+  /** Fecha de publicación (YYYY-MM-DD). */
+  date: string;
+  /** ID del video en YouTube, verificado contra el canal oficial. */
+  youtubeId?: string;
+  /** Canal o cuenta que lo publicó. */
+  channel: string;
+  /** Enlace externo cuando no existe un video oficial en YouTube. */
+  url?: string;
+  /** Descripción breve y sin detalles de trama. */
+  noteEn: string;
+  noteEs: string;
 }
 
 /** Cómic (o arco de cómics) en el que se inspira una entrega. */

@@ -262,7 +262,11 @@ function TimelineContent() {
 
         {viewMode === "doomsday" && (
           <main>
-            <DoomsdayCountdownView entries={doomsdayEntries} onOpenEntry={openEntry} />
+            <DoomsdayCountdownView
+              entries={doomsdayEntries}
+              finale={filteredEntries.find((entry) => entry.id === "avengers-doomsday")}
+              onOpenEntry={openEntry}
+            />
           </main>
         )}
       </div>

@@ -390,4 +390,11 @@ export const synopses: Record<string, Synopsis> = {
     en: "In the near future, a weary Logan cares for an ailing Professor X in a hide out on the Mexican border. But Logan's attempts to hide from the world and his legacy are up-ended when a young mutant arrives, being pursued by dark forces.",
     es: "En un futuro cercano, un Logan agotado cuida a un Profesor X enfermo en un escondite en la frontera con México. Pero sus intentos de ocultarse del mundo y de su legado se derrumban cuando llega una joven mutante perseguida por fuerzas oscuras.",
   },
+  // No está en Disney+ todavía: es la sinopsis oficial de marvel.com (sin
+  // detalles de trama, a propósito). La de TMDB en español decía "saga
+  // Vengadores" y "Sinopsis desconocido".
+  "avengers-doomsday": {
+    en: "Avengers: Doomsday follows beloved heroes from three distinct universes as they are set on a deadly collision course and face an existential threat unlike anything they have ever encountered.",
+    es: "Avengers: Doomsday sigue a héroes queridos de tres universos distintos que quedan en curso de colisión mortal y deben enfrentar una amenaza existencial como ninguna otra que hayan conocido.",
+  },
 };
