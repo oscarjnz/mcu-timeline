@@ -83,6 +83,66 @@ export interface ComicReference {
   sourceUrl?: string;
 }
 
+/** Qué le hace una versión a la película respecto de la de cines. */
+export type VersionChangeKind = "added" | "extended" | "removed" | "replaced" | "visual";
+
+export interface VersionChange {
+  kind: VersionChangeKind;
+  textEn: string;
+  textEs: string;
+  /** Escena de créditos (mitad o post-créditos), para agruparla aparte. */
+  credits?: boolean;
+  /** Si la escena ocurre en otro punto de la cronología, la entrada donde cae. */
+  happensAfterId?: string;
+  happensNoteEn?: string;
+  happensNoteEs?: string;
+}
+
+export type FilmVersionKind = "theatrical" | "extended" | "re-release" | "alternate";
+
+/** Una versión concreta de una película (la de cines, una extendida, un reestreno...). */
+export interface FilmVersion {
+  id: string;
+  kind: FilmVersionKind;
+  /** Nombre oficial, sin traducir cuando es un título (ej. "The Rogue Cut"). */
+  nameEn: string;
+  nameEs: string;
+  /** Nombre corto para la insignia de la tarjeta (ej. "Encore", "Rogue Cut"). */
+  shortNameEn?: string;
+  shortNameEs?: string;
+  /** Fecha de estreno de esta versión (YYYY-MM-DD). */
+  date: string;
+  /** Dónde se estrenó: cines, Blu-ray, digital. */
+  outletEn: string;
+  outletEs: string;
+  /** Duración en minutos (para la barra comparativa). */
+  runtime?: number;
+  runtimeLabelEn?: string;
+  runtimeLabelEs?: string;
+  summaryEn: string;
+  summaryEs: string;
+  changes?: VersionChange[];
+  /** Dónde verla hoy. */
+  whereEn?: string;
+  whereEs?: string;
+}
+
+export interface EntryVersions {
+  /** id de la versión que el sitio recomienda para seguir la cronología. */
+  definitiveId: string;
+  verdictEn: string;
+  verdictEs: string;
+  versions: FilmVersion[];
+  sources: { label: string; url: string }[];
+}
+
+/** Nota en una entrada cuyo contenido ya está incluido en la versión de otra. */
+export interface VersionCrossRef {
+  targetId: string;
+  textEn: string;
+  textEs: string;
+}
+
 export interface Phase {
   number: PhaseNumber;
   nameEn: string;

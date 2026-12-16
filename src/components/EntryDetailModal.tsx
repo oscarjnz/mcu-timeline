@@ -27,6 +27,9 @@ import { comicReferences } from "@/data/comic-references";
 import { promoMaterial } from "@/data/promo-material";
 import { PromoMaterialSection } from "@/components/PromoMaterialSection";
 import { NOW_IN_THEATERS } from "@/lib/release-status";
+import { filmVersions, versionCrossRefs } from "@/data/versions";
+import { VersionsSection } from "@/components/VersionsSection";
+import { timeline } from "@/data/timeline";
 
 const typeLabels: Record<TimelineEntry["type"], { es: string; en: string }> = {
   movie: { es: "Película", en: "Movie" },
@@ -38,9 +41,11 @@ const typeLabels: Record<TimelineEntry["type"], { es: string; en: string }> = {
 interface EntryDetailModalProps {
   entry: TimelineEntry;
   onClose: () => void;
+  /** Abre otra entrada (enlaces "ocurre después de..." en las versiones). */
+  onOpenEntry?: (id: string) => void;
 }
 
-export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
+export function EntryDetailModal({ entry, onClose, onOpenEntry }: EntryDetailModalProps) {
   const { language } = useLanguage();
   const [trailerLoaded, setTrailerLoaded] = useState(false);
   const [postCreditsRevealed, setPostCreditsRevealed] = useState(false);
@@ -82,6 +87,9 @@ export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
   // Si la entrada tiene material promocional curado, el tráiler de TMDB no se
   // muestra suelto: ya está dentro de esa sección, oculta por defecto.
   const trailerKey = promoVideos.length > 0 ? null : getTrailerKey(entry.id);
+  const versionsData = filmVersions[entry.id];
+  const crossRef = versionCrossRefs[entry.id];
+  const crossRefTarget = crossRef ? timeline.find((item) => item.id === crossRef.targetId) : undefined;
   const ratings = getRatings(entry.id);
   const providers = getProviders(entry.id);
 
@@ -180,6 +188,30 @@ export function EntryDetailModal({ entry, onClose }: EntryDetailModalProps) {
               className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
             />
           </section>
+
+          {versionsData && (
+            <VersionsSection key={entry.id} data={versionsData} onOpenEntry={onOpenEntry} />
+          )}
+
+          {crossRef && (
+            <section className="rounded-md border-l-4 border-red-600 bg-red-50 px-3 py-2.5 text-sm dark:bg-red-950/40">
+              <p className="text-xs font-semibold uppercase tracking-wide text-red-700 dark:text-red-400">
+                {language === "es" ? "Versiones" : "Versions"}
+              </p>
+              <p className="mt-1 leading-relaxed text-zinc-800 dark:text-zinc-200">
+                {language === "es" ? crossRef.textEs : crossRef.textEn}{" "}
+                {crossRefTarget && onOpenEntry && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenEntry(crossRefTarget.id)}
+                    className="font-medium text-red-600 underline underline-offset-2 hover:text-red-700 dark:text-red-400"
+                  >
+                    {language === "es" ? `Ver las versiones de ${crossRefTarget.titleEs}` : `See the versions of ${crossRefTarget.titleEn}`}
+                  </button>
+                )}
+              </p>
+            </section>
+          )}
 
           {(director || runtimeLabel || genres.length > 0) && (
             <section className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">

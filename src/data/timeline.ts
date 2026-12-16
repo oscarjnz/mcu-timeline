@@ -2154,9 +2154,9 @@ export const timeline: TimelineEntry[] = [
       "Alfred Molina y Willem Dafoe retoman a Doc Ock y Green Goblin de Spider-Man 2 (2004) y Spider-Man (2002) de Sam Raimi, casi dos décadas después de sus apariciones originales.",
     ],
     postCreditsEn:
-      "In the mid-credits scene, a small sample of Eddie Brock's symbiote is left behind on Earth-616 after he is pulled back to his own universe, setting up its eventual bonding with someone new. In the post-credits scene, a trailer for Doctor Strange in the Multiverse of Madness plays, showing that Strange's spell fractured reality even further.",
+      "In the mid-credits scene, a small sample of Eddie Brock's symbiote is left behind on Earth-616 after he is pulled back to his own universe, setting up its eventual bonding with someone new. In the post-credits scene, a trailer for Doctor Strange in the Multiverse of Madness plays, showing that Strange's spell fractured reality even further. In the extended More Fun Stuff Version (2022), that teaser is replaced by a new post-credits scene showing the effects of Strange's second spell.",
     postCreditsEs:
-      "En la escena de mitad de créditos, una pequeña muestra del simbionte de Eddie Brock queda en Earth-616 después de que él regresa a su propio universo, dejando planteado que eventualmente se una a alguien nuevo. En la escena post-créditos se muestra un adelanto de Doctor Strange in the Multiverse of Madness, revelando que el hechizo de Strange fracturó aún más la realidad.",
+      "En la escena de mitad de créditos, una pequeña muestra del simbionte de Eddie Brock queda en Earth-616 después de que él regresa a su propio universo, dejando planteado que eventualmente se una a alguien nuevo. En la escena post-créditos se muestra un adelanto de Doctor Strange in the Multiverse of Madness, revelando que el hechizo de Strange fracturó aún más la realidad. En la versión extendida The More Fun Stuff Version (2022), ese avance se cambia por una escena post-créditos nueva que muestra los efectos del segundo hechizo de Strange.",
   },
   {
     id: "doctor-strange-multiverse-of-madness",
@@ -2854,9 +2854,9 @@ export const timeline: TimelineEntry[] = [
       "Con una duración de unos 145 minutos, algunos críticos señalaron que la escena post-créditos resultaba innecesaria dado lo larga que ya es la película.",
     ],
     postCreditsEn:
-      "The scene shows no characters, only Ned's Spider-Man tracking app pulling back from Earth into deep space, ending on a lone Spider-Man icon floating in the blackness.",
+      "The scene shows no characters, only Ned's Spider-Man tracking app pulling back from Earth into deep space, ending on a lone Spider-Man icon floating in the blackness. The extended cut released on December 4, 2026 drops this scene and adds new ones instead: a mid-credits scene of Bill Metzger fleeing with Peter's inhibitor chip, a blooper reel, and a post-credits scene in which Doctor Strange warns Wong that whoever is causing the incursions is \"collecting\" heroes (see the Versions section).",
     postCreditsEs:
-      "La escena no muestra personajes, solo la aplicación de rastreo de Spider-Man de Ned alejándose de la Tierra hacia el espacio profundo, hasta terminar en un solo ícono de Spider-Man flotando en la oscuridad.",
+      "La escena no muestra personajes, solo la aplicación de rastreo de Spider-Man de Ned alejándose de la Tierra hacia el espacio profundo, hasta terminar en un solo ícono de Spider-Man flotando en la oscuridad. La versión extendida estrenada el 4 de diciembre de 2026 quita esta escena y suma otras nuevas: una a mitad de créditos con Bill Metzger huyendo con el chip inhibidor de Peter, tomas falsas, y una post-créditos en la que Doctor Strange le advierte a Wong que quien causa las incursiones está \"recolectando\" héroes (ver la sección Versiones).",
   },
 
   // ===================== FASE 6: DOOM =====================

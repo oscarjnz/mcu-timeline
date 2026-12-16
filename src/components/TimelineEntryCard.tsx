@@ -10,6 +10,7 @@ import { getProviders } from "@/lib/providers";
 import { RatingsRow, ProvidersBlock } from "@/components/RatingsAndProviders";
 import { SpoilerText } from "@/components/SpoilerText";
 import { NOW_IN_THEATERS } from "@/lib/release-status";
+import { filmVersions, getDefinitiveVersion, versionCrossRefs } from "@/data/versions";
 
 const typeLabels: Record<TimelineEntry["type"], { es: string; en: string }> = {
   movie: { es: "Película", en: "Movie" },
@@ -34,6 +35,21 @@ export function TimelineEntryCard({ entry, onOpen }: TimelineEntryCardProps) {
   const title = language === "es" ? entry.titleEs : entry.titleEn;
   const dateLabel = language === "es" ? entry.dateLabelEs : entry.dateLabelEn;
   const justification = language === "es" ? entry.justificationEs : entry.justificationEn;
+
+  const versions = filmVersions[entry.id];
+  const definitive = getDefinitiveVersion(entry.id);
+  const versionInfo = versions
+    ? {
+        count: versions.versions.length,
+        // Solo se nombra la recomendada cuando no es la de cines.
+        definitiveName:
+          definitive && definitive.kind !== "theatrical"
+            ? (language === "es" ? definitive.shortNameEs : definitive.shortNameEn) ??
+              (language === "es" ? definitive.nameEs : definitive.nameEn)
+            : null,
+      }
+    : null;
+  const crossRef = versionCrossRefs[entry.id];
 
   return (
     <article
@@ -81,6 +97,26 @@ export function TimelineEntryCard({ entry, onOpen }: TimelineEntryCardProps) {
           {entry.outsideTime && (
             <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200">
               {language === "es" ? "Fuera del tiempo" : "Outside of time"}
+            </span>
+          )}
+          {versionInfo && (
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"
+              title={language === "es" ? "Esta película tiene varias versiones" : "This film has several versions"}
+            >
+              <span aria-hidden>▣</span>
+              {versionInfo.count} {language === "es" ? "versiones" : "versions"}
+              {versionInfo.definitiveName && (
+                <span className="font-semibold">
+                  {" · ★ "}
+                  {versionInfo.definitiveName}
+                </span>
+              )}
+            </span>
+          )}
+          {crossRef && (
+            <span className="rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">
+              {language === "es" ? "Parte de una versión extendida" : "Part of an extended cut"}
             </span>
           )}
           {entry.earthVariant && (

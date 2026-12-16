@@ -271,7 +271,7 @@ function TimelineContent() {
         )}
       </div>
 
-      {selectedEntry && <EntryDetailModal entry={selectedEntry} onClose={closeEntry} />}
+      {selectedEntry && <EntryDetailModal entry={selectedEntry} onClose={closeEntry} onOpenEntry={openEntry} />}
     </div>
   );
 }

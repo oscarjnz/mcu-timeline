@@ -1,9 +1,12 @@
 "use client";
 
+import { Fragment } from "react";
 import type { Phase, TimelineEntry } from "@/types/timeline";
 import { useLanguage } from "@/lib/language-context";
 import { phaseColors } from "@/lib/phase-colors";
 import { TimelineEntryCard } from "@/components/TimelineEntryCard";
+import { DisplacedSceneCard } from "@/components/DisplacedSceneCard";
+import { displacedScenes } from "@/data/versions";
 
 interface PhaseSectionProps {
   phase: Phase;
@@ -43,7 +46,18 @@ export function PhaseSection({ phase, entries, onOpenEntry, sectionId }: PhaseSe
       ) : (
         <div className="flex flex-col gap-4">
           {entries.map((entry) => (
-            <TimelineEntryCard key={entry.id} entry={entry} onOpen={onOpenEntry} />
+            <Fragment key={entry.id}>
+              <TimelineEntryCard entry={entry} onOpen={onOpenEntry} />
+              {displacedScenes
+                .filter((scene) => scene.afterEntryId === entry.id)
+                .map((scene) => (
+                  <DisplacedSceneCard
+                    key={`${scene.sourceEntryId}-${scene.textEn.slice(0, 24)}`}
+                    scene={scene}
+                    onOpenEntry={onOpenEntry}
+                  />
+                ))}
+            </Fragment>
           ))}
         </div>
       )}
