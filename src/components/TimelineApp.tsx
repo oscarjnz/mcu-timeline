@@ -18,6 +18,7 @@ import { ReleaseOrderList } from "@/components/ReleaseOrderList";
 import { DoomsdayCountdownView } from "@/components/DoomsdayCountdownView";
 import { EntryDetailModal } from "@/components/EntryDetailModal";
 import { DoomsdayTimer } from "@/components/DoomsdayTimer";
+import { DoomsdayBubble } from "@/components/DoomsdayBubble";
 
 const allTypes: EntryType[] = ["movie", "tv", "one-shot", "special"];
 
@@ -165,40 +166,49 @@ function TimelineContent() {
 
   return (
     <div id="top" className="flex w-full flex-1 flex-col px-4 lg:pr-10 lg:pl-[22.5rem]">
-      {/* Timer de Doomsday: esquina superior derecha fija en desktop. */}
-      <DoomsdayTimer variant="floating" onOpen={openDoomsdayView} />
+      {/* Reloj flotante de Doomsday: aparece al bajar, cuando el reloj de arriba ya no se ve. */}
+      <DoomsdayBubble onOpen={openDoomsdayView} />
 
       {/* Cabecera y controles para mobile/tablet: apilados arriba del contenido, ocultos desde lg. */}
       <div className="flex flex-col lg:hidden">
         <div className="pt-4">
           <DoomsdayTimer variant="inline" onOpen={openDoomsdayView} />
         </div>
-        <header className="flex items-center justify-between gap-2 py-6">
-          <div>
-            <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
+        {/* Título y toggles en una fila; el subtítulo va debajo a todo el ancho
+            para que el título no se parta en dos líneas. */}
+        <header className="py-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-xl font-bold whitespace-nowrap text-zinc-900 dark:text-zinc-50">
               {language === "es" ? "Timeline del UCM" : "MCU Timeline"}
             </h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              {language === "es"
-                ? "Orden cronológico narrativo completo, con X-Men (Earth-10005) intercalado"
-                : "Complete narrative chronological order, with X-Men (Earth-10005) interleaved"}
-            </p>
+            <div className="flex items-center gap-2">
+              <SpoilerToggle />
+              <LanguageToggle />
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <SpoilerToggle />
-            <LanguageToggle />
-          </div>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            {language === "es"
+              ? "Orden cronológico narrativo completo, con X-Men (Earth-10005) intercalado"
+              : "Complete narrative chronological order, with X-Men (Earth-10005) interleaved"}
+          </p>
         </header>
 
         <ViewModeToggle viewMode={viewMode} onChange={setViewMode} />
 
-        {viewMode === "chronological" && <PhaseNav activePhase={activePhase} />}
-
-        <div className="flex flex-wrap items-center gap-2 py-3">
+        <div className="flex flex-col gap-2 py-3">
           <TypeFilters activeTypes={activeTypes} onToggleType={toggleType} />
-          <MoviesOnlyToggle moviesOnly={moviesOnly} onToggle={() => setMoviesOnly((prev) => !prev)} />
+          <MoviesOnlyToggle
+            moviesOnly={moviesOnly}
+            onToggle={() => setMoviesOnly((prev) => !prev)}
+            fullWidth
+          />
         </div>
       </div>
+
+      {/* Barra de fases de mobile: hija directa del contenedor de toda la página
+          (no del bloque de cabecera) para que `sticky` la mantenga arriba
+          mientras se recorre el timeline, no solo mientras se ve la cabecera. */}
+      {viewMode === "chronological" && <PhaseNav activePhase={activePhase} />}
 
       {/* Sidebar fija para laptop/desktop: mismos controles, en columna, ocultos hasta lg. */}
       <DesktopSidebar
@@ -216,7 +226,7 @@ function TimelineContent() {
       {/* Columna de contenido: en desktop arranca junto al sidebar fijo. Abre con
           una fila de encabezado (vista actual + conteo) que en desktop angosto
           también aloja el timer; así arriba no queda ningún espacio vacío. */}
-      <div className="mx-auto w-full min-w-0 flex-1 pb-8 lg:max-w-3xl lg:pb-16">
+      <div data-content-column className="mx-auto w-full min-w-0 flex-1 pb-8 lg:max-w-3xl lg:pb-16">
         <div className="hidden items-center justify-between gap-6 border-b border-zinc-200 pt-8 pb-5 lg:flex dark:border-zinc-800">
           <div className="min-w-0">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">

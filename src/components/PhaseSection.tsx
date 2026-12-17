@@ -7,6 +7,8 @@ import { phaseColors } from "@/lib/phase-colors";
 import { TimelineEntryCard } from "@/components/TimelineEntryCard";
 import { DisplacedSceneCard } from "@/components/DisplacedSceneCard";
 import { displacedScenes } from "@/data/versions";
+import { SeasonGroupCard } from "@/components/SeasonGroupCard";
+import { groupSeasonParts } from "@/lib/episode-groups";
 
 interface PhaseSectionProps {
   phase: Phase;
@@ -45,20 +47,27 @@ export function PhaseSection({ phase, entries, onOpenEntry, sectionId }: PhaseSe
         </p>
       ) : (
         <div className="flex flex-col gap-4">
-          {entries.map((entry) => (
-            <Fragment key={entry.id}>
-              <TimelineEntryCard entry={entry} onOpen={onOpenEntry} />
-              {displacedScenes
-                .filter((scene) => scene.afterEntryId === entry.id)
-                .map((scene) => (
-                  <DisplacedSceneCard
-                    key={`${scene.sourceEntryId}-${scene.textEn.slice(0, 24)}`}
-                    scene={scene}
-                    onOpenEntry={onOpenEntry}
-                  />
-                ))}
-            </Fragment>
-          ))}
+          {groupSeasonParts(entries, (entry) => entry).map((group) => {
+            const shown = group.kind === "single" ? [group.item] : group.items;
+            return (
+              <Fragment key={shown[0].id}>
+                {group.kind === "single" ? (
+                  <TimelineEntryCard entry={group.item} onOpen={onOpenEntry} />
+                ) : (
+                  <SeasonGroupCard entries={group.items} onOpen={onOpenEntry} mode="chronological" />
+                )}
+                {displacedScenes
+                  .filter((scene) => shown.some((entry) => entry.id === scene.afterEntryId))
+                  .map((scene) => (
+                    <DisplacedSceneCard
+                      key={`${scene.sourceEntryId}-${scene.textEn.slice(0, 24)}`}
+                      scene={scene}
+                      onOpenEntry={onOpenEntry}
+                    />
+                  ))}
+              </Fragment>
+            );
+          })}
         </div>
       )}
     </section>

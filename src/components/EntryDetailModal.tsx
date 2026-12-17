@@ -26,7 +26,7 @@ import { synopses } from "@/data/synopses";
 import { comicReferences } from "@/data/comic-references";
 import { promoMaterial } from "@/data/promo-material";
 import { PromoMaterialSection } from "@/components/PromoMaterialSection";
-import { NOW_IN_THEATERS } from "@/lib/release-status";
+import { TheatersBadge } from "@/components/TheatersBadge";
 import { filmVersions, versionCrossRefs } from "@/data/versions";
 import { VersionsSection } from "@/components/VersionsSection";
 import { timeline } from "@/data/timeline";
@@ -147,12 +147,7 @@ export function EntryDetailModal({ entry, onClose, onOpenEntry }: EntryDetailMod
                 <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${colors.badgeBg} ${colors.badgeText}`}>
                   {language === "es" ? typeLabels[entry.type].es : typeLabels[entry.type].en}
                 </span>
-                {NOW_IN_THEATERS.has(entry.id) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                {language === "es" ? "En cines" : "In theaters"}
-              </span>
-          )}
+                <TheatersBadge entryId={entry.id} />
               </div>
               <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 {dateLabel}

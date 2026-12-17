@@ -6,6 +6,8 @@ import { getReleaseDate, getReleaseYear } from "@/lib/tmdb";
 import { TimelineEntryCard } from "@/components/TimelineEntryCard";
 import { filmVersions } from "@/data/versions";
 import { formatVersionDate } from "@/lib/versions";
+import { SeasonGroupCard } from "@/components/SeasonGroupCard";
+import { groupSeasonParts } from "@/lib/episode-groups";
 
 interface ReleaseOrderListProps {
   entries: TimelineEntry[];
@@ -89,8 +91,19 @@ export function ReleaseOrderList({ entries, onOpenEntry }: ReleaseOrderListProps
             </h2>
           </header>
           <div className="flex flex-col gap-4">
-            {group.items.map((item) =>
-              item.kind === "entry" ? (
+            {groupSeasonParts(group.items, (item) => (item.kind === "entry" ? item.entry : null)).map((grouped) => {
+              if (grouped.kind === "season") {
+                return (
+                  <SeasonGroupCard
+                    key={grouped.items[0].entry.id}
+                    entries={grouped.items.map((part) => part.entry)}
+                    onOpen={onOpenEntry}
+                    mode="release"
+                  />
+                );
+              }
+              const item = grouped.item;
+              return item.kind === "entry" ? (
                 <TimelineEntryCard key={item.entry.id} entry={item.entry} onOpen={onOpenEntry} />
               ) : (
                 <VersionReleaseRow
@@ -99,8 +112,8 @@ export function ReleaseOrderList({ entries, onOpenEntry }: ReleaseOrderListProps
                   version={item.version}
                   onOpen={onOpenEntry}
                 />
-              ),
-            )}
+              );
+            })}
           </div>
         </section>
       ))}

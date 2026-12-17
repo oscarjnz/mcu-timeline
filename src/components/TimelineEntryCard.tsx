@@ -9,7 +9,7 @@ import { getRatings } from "@/lib/ratings";
 import { getProviders } from "@/lib/providers";
 import { RatingsRow, ProvidersBlock } from "@/components/RatingsAndProviders";
 import { SpoilerText } from "@/components/SpoilerText";
-import { NOW_IN_THEATERS } from "@/lib/release-status";
+import { TheatersBadge } from "@/components/TheatersBadge";
 import { filmVersions, getDefinitiveVersion, versionCrossRefs } from "@/data/versions";
 
 const typeLabels: Record<TimelineEntry["type"], { es: string; en: string }> = {
@@ -88,12 +88,7 @@ export function TimelineEntryCard({ entry, onOpen }: TimelineEntryCardProps) {
           >
             {language === "es" ? typeLabels[entry.type].es : typeLabels[entry.type].en}
           </span>
-          {NOW_IN_THEATERS.has(entry.id) && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-              {language === "es" ? "En cines" : "In theaters"}
-            </span>
-          )}
+          <TheatersBadge entryId={entry.id} />
           {entry.outsideTime && (
             <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200">
               {language === "es" ? "Fuera del tiempo" : "Outside of time"}

@@ -31,7 +31,7 @@ export function PhaseNav({ activePhase }: PhaseNavProps) {
   }, [activePhase]);
 
   return (
-    <div className="sticky top-0 z-20 -mx-4 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md sm:mx-0 dark:border-zinc-800/80 dark:bg-zinc-950/85">
+    <div data-sticky-nav className="sticky top-0 z-20 lg:hidden -mx-4 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md sm:mx-0 dark:border-zinc-800/80 dark:bg-zinc-950/85">
       <div className="relative">
         <nav
           ref={navRef}
